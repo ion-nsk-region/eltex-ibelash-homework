@@ -8,10 +8,10 @@ int pid_to_nick(struct user *users, int n_users, pid_t pid, char *nickname) {
   }
 
   if (1 == pid) {  // server
-    snprintf(nickname, 7, "server");
+    snprintf(nickname, 7, "server\0");
   } else if (0 >= n_users) {
-    int nickname_length = snprintf(NULL, 0, "[%d]error", pid);
-    snprintf(nickname, nickname_length + 1, "[%d]error", pid);
+    int nickname_length = snprintf(NULL, 0, "[%d]error\0", pid);
+    snprintf(nickname, nickname_length, "[%d]error\0", pid);
     fprintf(stderr,
             "Ошибка: Не найден ник пользователя %d.\n"
             "        Список участников чата пуст.\n",
@@ -19,13 +19,13 @@ int pid_to_nick(struct user *users, int n_users, pid_t pid, char *nickname) {
   } else {  // ищем по списку
     for (struct user *user = users; user - users < n_users; ++user) {
       if (pid == user->pid)
-        snprintf(nickname, strlen(user->nickname), "%s", user->nickname);
+        snprintf(nickname, strlen(user->nickname) + 1, "%s\0", user->nickname);
     }
   }
 
   if ('\0' == nickname[0]) {  // отключился, битые данные
-    int nickname_length = snprintf(NULL, 0, "[%d]Not found", pid);
-    snprintf(nickname, nickname_length + 1, "[%d]Not found", pid);
+    int nickname_length = snprintf(NULL, 0, "[%d]Not found\0", pid);
+    snprintf(nickname, nickname_length, "[%d]Not found\0", pid);
 
     fprintf(stderr,
             "Не найден ник пользователя %d.\n"

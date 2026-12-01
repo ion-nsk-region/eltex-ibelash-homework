@@ -8,7 +8,7 @@ int handle_msg(struct user *users, int *n_users, struct chat_history *history, s
   char *content = NULL;
   char nickname[MAX_NICKNAME_LENGTH] = {};
 
-  get_last_msg(history, &msg_size, &sender, &cmd, content);
+  read_msg(history, history->last_msg, &msg_size, &sender, &cmd, &content);
   err = pid_to_nick(users, *n_users, sender, nickname);
   if (0 != err) goto exit;
 
@@ -18,7 +18,6 @@ int handle_msg(struct user *users, int *n_users, struct chat_history *history, s
       break;
     case JOIN:
       wprintw(ui.history, "%s присоединился к чату\n", nickname);
-      (*n_users)++;
       update_users_list(users, n_users, ui->users);
       break;
     case QUIT:
@@ -26,7 +25,6 @@ int handle_msg(struct user *users, int *n_users, struct chat_history *history, s
         // мы выходим
       } else {
         wprintw(ui.history, "%s покинул чат\n", nickname);
-        (*n_users)--;
         update_users_list(users, n_users, ui->users);
       }
       break;

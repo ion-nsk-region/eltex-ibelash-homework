@@ -17,9 +17,7 @@ void client_cleanup(struct chat_msg **msg, sem_t **input_updated,
                    struct chat_history **history, sem_t **data_updated,
                    sem_t **count_reads, sem_t **next_turn, const struct ui *ui);
 int close_input_thread(pthread_t input_tid);
-void console_handle_msg(struct chat_msg *msg);
-void handle_input(struct ui ui, int server_mq_id, int ch, char *input_buf, size_t *input_buf_length);
-int handle_msg(struct chat_msg *msg, struct ui ui, struct user *users, int *n_users);
+int handle_msg(struct user *users, int *n_users, struct chat_history *history, struct ui *ui);
 int init_client(struct chat_msg **msg, sem_t **input_updated,
                 sem_t **input_read, struct user **users,
                 struct chat_history **history, sem_t **data_updated,
@@ -29,6 +27,8 @@ void *input(void *arg);
 int nickname_prompt(char *nickname, size_t *nickname_length);
 void on_key_backspace(WINDOW *input, char *input_buf, size_t *input_buf_length);
 void on_key_enter(struct chat_msg *input, sem_t *input_updated, sem_t *input_read, WINDOW *input_window, char *input_buf, size_t *input_buf_length);
+int run(struct user *users, struct chat_history *history, sem_t *data_updated, sem_t *count_reads, sem_t *next_turn, struct ui *ui);
 int spawn_input_thread(struct chat_msg *msg, sem_t *input_updated, sem_t *input_read, WINDOW *input_window, pthread_t *input_tid);
+void update_users_list(struct user *users, int *n_users, WINDOW *users_list);
 
 #endif // CLIENT_H
