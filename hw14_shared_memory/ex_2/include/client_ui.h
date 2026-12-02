@@ -26,17 +26,15 @@ int create_windows(struct ui *ui);
 void destroy_windows(struct ui ui);
 int initialize_terminal(void);
 int init_colors(void);
-int handle_msg(struct chat_msg *msg, struct ui ui, struct user *users,
-               int *n_users);
+int handle_msg(struct user *users, int *n_users, struct chat_history *history, struct ui *ui);
 void handle_resize(struct ui ui);
 void handle_signal(int sig);
 void print_help(struct ui ui);
+int read_history(struct chat_history *history, WINDOW *history_win,
+                 struct user *users, int n_users);
 void refresh_windows(struct ui ui);
 void restore_terminal(void);
 void safe_exit();
-void update_history_win(WINDOW *history, char *content, struct user *users,
-                        int n_users);
-void update_users_list(WINDOW *users_list, char *content, struct user *users,
-                       int *n_users);
+void update_users_list(struct user *users, int *n_users, WINDOW *users_list);
 
 #endif  // CLIENT_UI_H
