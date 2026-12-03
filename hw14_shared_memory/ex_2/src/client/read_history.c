@@ -11,7 +11,7 @@ int read_history(struct chat_history *history, WINDOW *history_win,
 
   do {
     read_msg(history, msg_offset, &msg_size, &sender, &cmd, &content);
-    if (msg_offset == history->last_msg && 0 == msg_offset && 0 == sender) {
+    if (msg_offset == history->last_msg && 0 == msg_offset && 0 == msg_size) {
       // история пуста
       goto exit;
     }
@@ -22,7 +22,7 @@ int read_history(struct chat_history *history, WINDOW *history_win,
       wprintw(history_win, "%s: %s\n", nickname, content);
     }
 
-    if (msg_offset == history->edge_msg) {
+    if (0 != history->edge_msg && msg_offset == history->edge_msg) {
       msg_offset = 0;
     } else {
       msg_offset += msg_size;

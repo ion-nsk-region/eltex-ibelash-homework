@@ -6,6 +6,7 @@ void handle_disconnected_client(pid_t client, struct user *users,
   while (user - users < *n_users && user->pid != client) {
     ++user;
   }
+  fprintf(stderr, "DEBUG: клиент %s покидает чат.\n", user->nickname);
 
   if (user->pid != client) {
     fprintf(stderr, "Предупреждение: пользователь с pid %d не найден.\n",
@@ -25,4 +26,5 @@ void handle_disconnected_client(pid_t client, struct user *users,
 
     --(*n_users);
   }
+
 }

@@ -26,7 +26,8 @@ int create_windows(struct ui *ui);
 void destroy_windows(struct ui ui);
 int initialize_terminal(void);
 int init_colors(void);
-int handle_msg(struct user *users, int *n_users, struct chat_history *history, struct ui *ui);
+int handle_msg(struct user *users, int *n_users, struct chat_history *history,
+               struct ui *ui, int *is_running);
 void handle_resize(struct ui ui);
 void handle_signal(int sig);
 void print_help(struct ui ui);

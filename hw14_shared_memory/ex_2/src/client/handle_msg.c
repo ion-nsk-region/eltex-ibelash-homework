@@ -1,7 +1,7 @@
 #include "client.h"
 
 int handle_msg(struct user *users, int *n_users, struct chat_history *history,
-               struct ui *ui) {
+               struct ui *ui, int *is_running) {
   int err = 0;
   size_t msg_size = 0;
   pid_t sender = 0, my_pid = getpid();
@@ -10,8 +10,10 @@ int handle_msg(struct user *users, int *n_users, struct chat_history *history,
   char nickname[MAX_NICKNAME_LENGTH] = {};
 
   read_msg(history, history->last_msg, &msg_size, &sender, &cmd, &content);
-  err = pid_to_nick(users, *n_users, sender, nickname);
-  if (0 != err) goto exit;
+  if (0 != sender) {
+    err = pid_to_nick(users, *n_users, sender, nickname);
+    if (0 != err) goto exit;
+  }
 
   switch (cmd) {
     case MSG:
@@ -24,10 +26,14 @@ int handle_msg(struct user *users, int *n_users, struct chat_history *history,
     case QUIT:
       if (sender == my_pid || 1 == my_pid) {
         // мы выходим
+        *is_running = 0;
       } else {
         wprintw(ui->history, "%s покинул чат\n", nickname);
         update_users_list(users, n_users, ui->users_list);
       }
+      break;
+    case NO_COMMAND:
+      // ничего не делаем.
       break;
     default:
       fprintf(stderr,
@@ -41,8 +47,6 @@ int handle_msg(struct user *users, int *n_users, struct chat_history *history,
               "содержимое: %s.\n",
               sender, nickname, cmd, content);
   }
-
-  if (NULL != content) free(content);
 
 exit:
   return err;

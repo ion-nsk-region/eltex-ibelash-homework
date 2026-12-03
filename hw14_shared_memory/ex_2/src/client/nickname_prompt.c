@@ -39,7 +39,7 @@ int nickname_prompt(char *nickname, size_t *nickname_length) {
                 (MAX_NICKNAME_LENGTH - 1), *nickname_length);
         err = -1;
       } else {
-        strncpy(nickname, input_buffer, *nickname_length);
+        strncpy(nickname, input_buffer, *nickname_length + 1);
       }
     }
 

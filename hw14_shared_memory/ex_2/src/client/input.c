@@ -37,6 +37,9 @@ void *input(void *arg) {
                     // клавиатурах и терминалах
         on_key_backspace(args.input_window, input_buf, &input_buf_length);
         break;
+      case '\x1b':
+        // выходим из цикла
+        break;
       default:
         if (iswprint(ch) && input_buf_length < (max_msg_size - 1)) {
           waddch(args.input_window, ch);
