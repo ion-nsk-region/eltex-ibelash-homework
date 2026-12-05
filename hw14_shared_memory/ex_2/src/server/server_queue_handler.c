@@ -18,7 +18,7 @@ void *server_queue_handler(void *input_shm_addr) {
   }
 
   while (is_running) {
-    wait_for(input_updated);
+    wait_for(input_updated, -1); // ждём бесконечно
 
     switch (msg->cmd) {
       case MSG:
@@ -26,6 +26,7 @@ void *server_queue_handler(void *input_shm_addr) {
       case QUIT:
         if (msg->sender == server_pid) {
           is_running = 0;
+          printf("Выходим.\n");
         } else {
           handle_disconnected_client(msg->sender, users, &n_users);
         }
@@ -35,7 +36,7 @@ void *server_queue_handler(void *input_shm_addr) {
         break;
       default:
         printf("Получена неизвестная команда с кодом %d.\n", msg->cmd);
-    }
+    } // switch (msg->cmd)
 
     history_update(msg, history);
     sem_post(input_read);

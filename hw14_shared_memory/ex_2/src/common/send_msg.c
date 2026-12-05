@@ -10,7 +10,7 @@ int send_msg(struct chat_msg *shm_addr, const struct chat_msg *msg,
     err = -1;
   }
 
-  wait_for(sem4_input_read);
+  wait_for(sem4_input_read, -1);
 
   if (0 == err) {
     shm_addr->sender = msg->sender;

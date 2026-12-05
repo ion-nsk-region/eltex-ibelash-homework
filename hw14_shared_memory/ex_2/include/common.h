@@ -14,6 +14,6 @@ int pid_to_nick(struct user *users, int n_users, pid_t pid, char *nickname);
 int send_exit_msg(struct chat_msg *input, sem_t *input_updated,
                   sem_t *input_read);
 int send_msg(struct chat_msg *shm_addr, const struct chat_msg *msg, sem_t *sem4_input_updated, sem_t *sem4_input_read);
-int wait_for(sem_t *sem4_id);
+int wait_for(sem_t *sem4_id, long timeout_ns);
 
 #endif // COMMON_H
