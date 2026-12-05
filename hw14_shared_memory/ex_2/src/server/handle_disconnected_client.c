@@ -26,5 +26,4 @@ void handle_disconnected_client(pid_t client, struct user *users,
 
     --(*n_users);
   }
-
 }

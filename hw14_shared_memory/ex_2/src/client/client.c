@@ -20,8 +20,10 @@ int main(void) {
 
   err = run(users, history, data_updated, count_reads, next_turn, &ui);
   if (0 != err) {
-          fprintf(stderr, "Ошибка основного цикла. См. подробности в предыдущих сообщениях.\n");
-          goto client_cleanup;
+    fprintf(
+        stderr,
+        "Ошибка основного цикла. См. подробности в предыдущих сообщениях.\n");
+    goto client_cleanup;
   }
 
   err = close_input_thread(input_tid);

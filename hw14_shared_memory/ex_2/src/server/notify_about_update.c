@@ -19,7 +19,7 @@ int notify_about_update(int n_users, sem_t *data_updated, sem_t *count_reads,
     if (-2 == err) {
       fprintf(stderr, "Предупреждение: нет ответа от одного из клиентов.\n");
       // TODO найти и убрать из списка клиентов, которые не отвечают.
-       n_users--;
+      n_users--;
     } else if (-1 == err) {
       return err;
     }

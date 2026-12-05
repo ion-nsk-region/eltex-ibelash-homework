@@ -10,7 +10,7 @@ int pid_to_nick(struct user *users, int n_users, pid_t pid, char *nickname) {
   if (1 == pid) {  // server
     snprintf(nickname, 7, "server");
   } else if (0 >= n_users) {
-    int nickname_length = snprintf(NULL, 0, "[%d]error", pid);
+    int nickname_length = snprintf(NULL, 0, "[%d]error", pid) + 1;
     snprintf(nickname, nickname_length, "[%d]error", pid);
     fprintf(stderr,
             "Ошибка: Не найден ник пользователя %d.\n"
@@ -24,7 +24,7 @@ int pid_to_nick(struct user *users, int n_users, pid_t pid, char *nickname) {
   }
 
   if ('\0' == nickname[0]) {  // отключился, битые данные
-    int nickname_length = snprintf(NULL, 0, "[%d]Not found", pid);
+    int nickname_length = snprintf(NULL, 0, "[%d]Not found", pid) + 1;
     snprintf(nickname, nickname_length, "[%d]Not found", pid);
 
     fprintf(stderr,
