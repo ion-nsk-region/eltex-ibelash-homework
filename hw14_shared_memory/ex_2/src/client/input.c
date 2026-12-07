@@ -8,15 +8,19 @@ void *input(void *arg) {
   free(arg);
 
   size_t max_msg_size =
-      ((size_t)sysconf(_SC_PAGESIZE) - sizeof(struct chat_history)) / 3 -
-      sizeof(struct chat_msg);  // Самое большое сообщение это треть страницы
-                                // памяти. Почему? Просто мне так захотелось.
+      ((size_t)sysconf(_SC_PAGESIZE) - sizeof(struct chat_history)) /
+      3;  // Самое большое сообщение это треть страницы памяти. Почему? Просто
+          // мне так захотелось.
 
-  char *input_buf = malloc(max_msg_size);
+  struct chat_msg *input_buf = malloc(max_msg_size);
   if (NULL == input_buf) {
     perror("malloc");
+    return (void *)-1;
   }
-  size_t input_buf_length = 0;
+
+  input_buf->sender = getpid();
+  input_buf->cmd = MSG;
+  input_buf->msg_size = sizeof(struct chat_msg);
 
   while (!(EOF == ch || '\x1B' == ch)) {
     // while (EOF != (ch = wgetch(args.input_window))) {  // TODO перейти
@@ -28,25 +32,25 @@ void *input(void *arg) {
       case '\r':
       case '\n':
         on_key_enter(args.msg, args.input_updated, args.input_read,
-                     args.input_window, input_buf, &input_buf_length);
+                     args.input_window, input_buf);
         break;
       case KEY_RESIZE:  // не работает без wgetch
         // handle_resize(ui);
         break;
       case '\x7F':  // DEL более известный как Backspace на современных
                     // клавиатурах и терминалах
-        on_key_backspace(args.input_window, input_buf, &input_buf_length);
+        // on_key_backspace(args.input_window, input_buf);
         break;
       case '\x1b':
         // выходим из цикла
         break;
       default:
-        if (iswprint(ch) && input_buf_length < (max_msg_size - 1)) {
+        if (iswprint(ch) && input_buf->msg_size < (max_msg_size - 1)) {
           waddch(args.input_window, ch);
           // Дополняем буфер сообщения для отправки
-          *(input_buf + input_buf_length) = ch;
-          ++input_buf_length;
-          *(input_buf + input_buf_length) = '\0';
+          *((char *)input_buf + input_buf->msg_size) = ch;
+          ++(input_buf->msg_size);
+          *((char *)input_buf + input_buf->msg_size) = '\0';
         }
     }  // switch (ch)
     wnoutrefresh(args.input_window);

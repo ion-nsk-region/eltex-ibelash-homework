@@ -25,7 +25,8 @@ int join_chat(struct chat_msg *input, sem_t *input_updated, sem_t *input_read);
 void *input(void *arg);
 int nickname_prompt(char *nickname, size_t *nickname_length);
 void on_key_backspace(WINDOW *input, char *input_buf, size_t *input_buf_length);
-void on_key_enter(struct chat_msg *input, sem_t *input_updated, sem_t *input_read, WINDOW *input_window, char *input_buf, size_t *input_buf_length);
+void on_key_enter(struct chat_msg *input, sem_t *input_updated,
+                  sem_t *input_read, WINDOW *input_window, struct chat_msg *input_buf);
 void read_msg(struct chat_history *history, size_t msg_offset, size_t *msg_size, pid_t *sender, enum chat_command *cmd, char **content);
 int run(struct user *users, struct chat_history *history, sem_t *data_updated, sem_t *count_reads, sem_t *next_turn, struct ui *ui);
 int spawn_input_thread(struct chat_msg *msg, sem_t *input_updated, sem_t *input_read, WINDOW *input_window, pthread_t *input_tid);
