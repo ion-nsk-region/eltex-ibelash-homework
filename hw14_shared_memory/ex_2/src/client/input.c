@@ -21,6 +21,7 @@ void *input(void *arg) {
   input_buf->sender = getpid();
   input_buf->cmd = MSG;
   input_buf->msg_size = sizeof(struct chat_msg);
+  *((char *)input_buf + input_buf->msg_size) = '\0';
 
   while (!(EOF == ch || '\x1B' == ch)) {
     // while (EOF != (ch = wgetch(args.input_window))) {  // TODO перейти
@@ -39,7 +40,7 @@ void *input(void *arg) {
         break;
       case '\x7F':  // DEL более известный как Backspace на современных
                     // клавиатурах и терминалах
-        // on_key_backspace(args.input_window, input_buf);
+        on_key_backspace(args.input_window, input_buf);
         break;
       case '\x1b':
         // выходим из цикла
@@ -50,7 +51,6 @@ void *input(void *arg) {
           // Дополняем буфер сообщения для отправки
           *((char *)input_buf + input_buf->msg_size) = ch;
           ++(input_buf->msg_size);
-          *((char *)input_buf + input_buf->msg_size) = '\0';
         }
     }  // switch (ch)
     wnoutrefresh(args.input_window);

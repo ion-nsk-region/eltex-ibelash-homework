@@ -1,6 +1,6 @@
 #include "common.h"
 
-int send_exit_msg(struct chat_msg *input, sem_t *input_updated,
+int send_exit_msg(struct chat_msg *input_shm, sem_t *input_updated,
                   sem_t *input_read) {
   int err = 0;
   struct chat_msg *msg = malloc(sizeof(struct chat_msg) + 1);
@@ -15,7 +15,7 @@ int send_exit_msg(struct chat_msg *input, sem_t *input_updated,
   // TODO округлять размер до кратного 8, чтобы не снижало производительность
   msg->msg_size = sizeof(struct chat_msg) + 1;
 
-  err = send_msg(input, msg, input_updated, input_read);
+  err = send_msg(input_shm, msg, input_updated, input_read);
 
   free(msg);
 

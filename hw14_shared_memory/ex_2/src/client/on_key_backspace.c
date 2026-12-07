@@ -1,17 +1,17 @@
 #include "client.h"
 
-void on_key_backspace(WINDOW *input, char *input_buf,
-                      size_t *input_buf_length) {
-  if (0 < *input_buf_length) {
-    *(input_buf + *input_buf_length - 1) = '\0';
-    --(*input_buf_length);
+void on_key_backspace(WINDOW *input_win, struct chat_msg *input_buf) {
+  if (0 < input_buf->msg_size) {
+    *((char *)input_buf + input_buf->msg_size - 1) = '\0';
+    --(input_buf->msg_size);
+
     int y, x;
-    getyx(input, y, x);
+    getyx(input_win, y, x);
     if (0 < x) {
-      mvwdelch(input, y, x - 1);
+      mvwdelch(input_win, y, x - 1);
     } else if (1 < y) {
-      int max_x = getmaxx(input);
-      mvwdelch(input, y - 1, max_x - 1);
+      int max_x = getmaxx(input_win);
+      mvwdelch(input_win, y - 1, max_x - 1);
     }
   }
 }

@@ -1,6 +1,7 @@
 #include "client.h"
 
-int join_chat(struct chat_msg *input, sem_t *input_updated, sem_t *input_read) {
+int join_chat(struct chat_msg *input_shm, sem_t *input_updated,
+              sem_t *input_read) {
   int err = 0;
   size_t nickname_length = 0;
   struct chat_msg *msg = malloc(sizeof(struct chat_msg) + MAX_NICKNAME_LENGTH);
@@ -14,8 +15,9 @@ int join_chat(struct chat_msg *input, sem_t *input_updated, sem_t *input_read) {
     msg->sender = getpid();
     msg->cmd = JOIN;
     // TODO округлять размер до кратного 8, чтобы не снижало производительность
-    msg->msg_size = sizeof(struct chat_msg) + nickname_length;
-    err = send_msg(input, msg, input_updated, input_read);
+    msg->msg_size =
+        sizeof(struct chat_msg) + nickname_length + 1;  // +1 для конца строки
+    err = send_msg(input_shm, msg, input_updated, input_read);
     free(msg);
   }
 
