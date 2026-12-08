@@ -1,6 +1,6 @@
 #include "client.h"
 
-void update_users_list(struct user *users, int *n_users, WINDOW *users_list) {
+void update_users_list(struct user *users, WINDOW *users_list) {
   if (NULL == users) {
     fprintf(stderr, "Ошибка: Не удалось загрузить список пользователей.\n");
     return;
@@ -20,6 +20,4 @@ void update_users_list(struct user *users, int *n_users, WINDOW *users_list) {
               users_list_width - pid_length, user->nickname);
     user++;
   }
-
-  *n_users = user - users;
 }

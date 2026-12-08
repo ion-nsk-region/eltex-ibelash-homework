@@ -18,7 +18,8 @@ void *input(void *arg) {
     return (void *)-1;
   }
 
-  input_buf->sender = getpid();
+  pid_t my_pid = getpid();
+  input_buf->sender = my_pid;
   input_buf->cmd = MSG;
   input_buf->msg_size = sizeof(struct chat_msg);
   *((char *)input_buf + input_buf->msg_size) = '\0';
@@ -59,7 +60,7 @@ void *input(void *arg) {
 
   if (NULL != input_buf) free(input_buf);
 
-  send_exit_msg(args.msg, args.input_updated, args.input_read);
+  send_exit_msg(args.msg, args.input_updated, args.input_read, my_pid);
 
   return (void *)0;
 }

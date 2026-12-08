@@ -1,6 +1,6 @@
 #include "shm_chat.h"
 
-int pid_to_nick(struct user *users, int n_users, pid_t pid, char *nickname) {
+int pid_to_nick(struct user *users, pid_t pid, char *nickname) {
   int err = 0;
   if (NULL == users || NULL == nickname) {
     err = -1;
@@ -9,17 +9,13 @@ int pid_to_nick(struct user *users, int n_users, pid_t pid, char *nickname) {
 
   if (1 == pid) {  // server
     snprintf(nickname, 7, "server");
-  } else if (0 >= n_users) {
-    int nickname_length = snprintf(NULL, 0, "[%d]error", pid) + 1;
-    snprintf(nickname, nickname_length, "[%d]error", pid);
-    fprintf(stderr,
-            "Ошибка: Не найден ник пользователя %d.\n"
-            "        Список участников чата пуст.\n",
-            pid);
   } else {  // ищем по списку
-    for (struct user *user = users; user - users < n_users; ++user) {
-      if (pid == user->pid)
-        snprintf(nickname, strlen(user->nickname) + 1, "%s", user->nickname);
+    struct user *user = users;
+    while (!(pid == user->pid || 0 == user->pid)) {
+      ++user;
+    }
+    if (pid == user->pid) {
+      snprintf(nickname, strlen(user->nickname) + 1, "%s", user->nickname);
     }
   }
 

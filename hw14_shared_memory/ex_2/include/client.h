@@ -30,6 +30,6 @@ void on_key_enter(struct chat_msg *input, sem_t *input_updated,
 void read_msg(struct chat_history *history, size_t msg_offset, size_t *msg_size, pid_t *sender, enum chat_command *cmd, char **content);
 int run(struct user *users, struct chat_history *history, sem_t *data_updated, sem_t *count_reads, sem_t *next_turn, struct ui *ui);
 int spawn_input_thread(struct chat_msg *msg, sem_t *input_updated, sem_t *input_read, WINDOW *input_window, pthread_t *input_tid);
-void update_users_list(struct user *users, int *n_users, WINDOW *users_list);
+void update_users_list(struct user *users, WINDOW *users_list);
 
 #endif // CLIENT_H

@@ -20,7 +20,7 @@ int server_queue_handler_exit(void *input_shm_addr) {
   }
 
   if (0 == err) {
-    err = send_exit_msg(input_shm_addr, sem4_input_updated, sem4_input_read);
+    err = send_exit_msg(input_shm_addr, sem4_input_updated, sem4_input_read, 1);
     if (0 != err) {
       printf(
           "Ошибка: не удалось отправить сообщение потоку о выходе. "

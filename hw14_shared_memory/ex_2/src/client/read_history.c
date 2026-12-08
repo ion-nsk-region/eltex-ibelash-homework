@@ -1,7 +1,7 @@
 #include "client.h"
 
 int read_history(struct chat_history *history, WINDOW *history_win,
-                 struct user *users, int n_users) {
+                 struct user *users) {
   int err = 0;
   size_t msg_size = 0, msg_offset = history->first_msg;
   pid_t sender = 0;
@@ -15,7 +15,7 @@ int read_history(struct chat_history *history, WINDOW *history_win,
       // история пуста
       goto exit;
     }
-    err = pid_to_nick(users, n_users, sender, nickname);
+    err = pid_to_nick(users, sender, nickname);
     if (0 != err) goto exit;
 
     if (MSG == cmd) {

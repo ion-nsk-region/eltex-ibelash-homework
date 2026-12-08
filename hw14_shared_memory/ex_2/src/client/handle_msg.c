@@ -1,7 +1,7 @@
 #include "client.h"
 
-int handle_msg(struct user *users, int *n_users, struct chat_history *history,
-               struct ui *ui, int *is_running) {
+int handle_msg(struct user *users, struct chat_history *history, struct ui *ui,
+               int *is_running) {
   int err = 0;
   size_t msg_size = 0;
   pid_t sender = 0, my_pid = getpid();
@@ -11,7 +11,7 @@ int handle_msg(struct user *users, int *n_users, struct chat_history *history,
 
   read_msg(history, history->last_msg, &msg_size, &sender, &cmd, &content);
   if (0 != sender) {
-    err = pid_to_nick(users, *n_users, sender, nickname);
+    err = pid_to_nick(users, sender, nickname);
     if (0 != err) goto exit;
   }
 
@@ -21,15 +21,15 @@ int handle_msg(struct user *users, int *n_users, struct chat_history *history,
       break;
     case JOIN:
       wprintw(ui->history, "%s присоединился к чату\n", nickname);
-      update_users_list(users, n_users, ui->users_list);
+      update_users_list(users, ui->users_list);
       break;
     case QUIT:
-      if (sender == my_pid || 1 == my_pid) {
+      if (sender == my_pid || 1 == sender) {
         // мы выходим
         *is_running = 0;
       } else {
         wprintw(ui->history, "%s покинул чат\n", nickname);
-        update_users_list(users, n_users, ui->users_list);
+        update_users_list(users, ui->users_list);
       }
       break;
     case NO_COMMAND:
