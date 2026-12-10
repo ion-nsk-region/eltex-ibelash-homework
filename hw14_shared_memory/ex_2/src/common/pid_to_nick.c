@@ -7,10 +7,10 @@ int pid_to_nick(struct user *users, pid_t pid, char *nickname) {
     return err;
   }
 
+  struct user *user = users;
   if (1 == pid) {  // server
     snprintf(nickname, 7, "server");
   } else {  // ищем по списку
-    struct user *user = users;
     while (!(pid == user->pid || 0 == user->pid)) {
       ++user;
     }
@@ -19,7 +19,8 @@ int pid_to_nick(struct user *users, pid_t pid, char *nickname) {
     }
   }
 
-  if ('\0' == nickname[0]) {  // отключился, битые данные
+  if (0 == user->pid ||
+      '\0' == user->nickname[0]) {  // отключился, битые данные
     int nickname_length = snprintf(NULL, 0, "[%d]Not found", pid) + 1;
     snprintf(nickname, nickname_length, "[%d]Not found", pid);
 

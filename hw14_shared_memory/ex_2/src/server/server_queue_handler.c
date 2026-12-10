@@ -24,7 +24,7 @@ void *server_queue_handler(void *input_shm_addr) {
       case MSG:
         break;
       case QUIT:
-        if (msg->sender == server_pid) {
+        if (msg->sender == server_pid || 1 == msg->sender) {
           is_running = 0;
           printf("Выходим.\n");
         } else {
@@ -40,6 +40,10 @@ void *server_queue_handler(void *input_shm_addr) {
 
     history_update(msg, history);
     sem_post(input_read);
+    if (QUIT == msg->cmd && 1 != msg->sender && server_pid != msg->sender) {
+      // отключившемуся клиенту нужен этот семафор для завершения работы.
+      sem_post(data_updated);
+    }
     notify_about_update(n_users, data_updated, count_reads, next_turn);
     /*
     // при изменении массива "commands" также необходимо изменить "enum
