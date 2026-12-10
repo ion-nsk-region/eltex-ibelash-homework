@@ -13,6 +13,7 @@ int wait_for(sem_t *sem4_id, long timeout_ns) {
       perror("clock_gettime");
       goto exit;
     }
+    ts.tv_sec = 0;
     ts.tv_nsec += timeout_ns;
     errno = 0;
     while (-1 == (err = sem_timedwait(sem4_id, &ts)) && EINTR == errno) {
@@ -23,6 +24,7 @@ int wait_for(sem_t *sem4_id, long timeout_ns) {
         err = -2;
       } else {
         perror("wait_for > sem_timedwait");
+        fprintf(stderr, "timeout_ns = %ld\n", timeout_ns);
       }
     }
   } else {
