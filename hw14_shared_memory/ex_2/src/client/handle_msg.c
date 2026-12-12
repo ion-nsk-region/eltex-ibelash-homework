@@ -10,6 +10,7 @@ int handle_msg(struct user *users, struct chat_history *history, struct ui *ui,
   char nickname[MAX_NICKNAME_LENGTH] = {};
 
   read_msg(history, history->last_msg, &msg_size, &sender, &cmd, &content);
+  fprintf(stderr, "last: %d %d %s\n", sender, cmd, content);
   if (0 != sender) {
     err = pid_to_nick(users, sender, nickname);
     if (0 != err) goto exit;

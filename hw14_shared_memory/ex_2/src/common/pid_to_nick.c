@@ -23,11 +23,6 @@ int pid_to_nick(struct user *users, pid_t pid, char *nickname) {
       '\0' == user->nickname[0]) {  // отключился, битые данные
     int nickname_length = snprintf(NULL, 0, "[%d]Not found", pid) + 1;
     snprintf(nickname, nickname_length, "[%d]Not found", pid);
-
-    fprintf(stderr,
-            "Не найден ник пользователя %d.\n"
-            "Пользователь уже отключился?!\n",
-            pid);
   }
 
   return err;

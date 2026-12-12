@@ -28,12 +28,14 @@ void *input(void *arg) {
   input_buf->cmd = MSG;
   input_buf->msg_size = sizeof(struct chat_msg);
   *((char *)input_buf + input_buf->msg_size) = '\0';
+  flushinp();
 
   while (!(EOF == ch || '\x1B' == ch)) {
     // while (EOF != (ch = wgetch(args.input_window))) {  // TODO перейти
     // на wgetch, чтобы забирать управляющие клавиши, включая KEY_RESIZE.
     // Однако, с wgetch была какая-то проблема, которую я нигде не описал.
     ch = wgetch(args.input_window);
+    fprintf(stderr, "%c", ch);
     switch (ch) {
       case KEY_ENTER:
       case '\r':
@@ -67,6 +69,7 @@ void *input(void *arg) {
 
   if (NULL != input_buf) free(input_buf);
 
+  fprintf(stderr, "DEBUG: поток input выходит.\n");
   send_exit_msg(args.msg, args.input_updated, args.input_read, my_pid);
 
   return (void *)0;

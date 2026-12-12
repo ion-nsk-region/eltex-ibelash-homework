@@ -9,8 +9,10 @@ int read_history(struct chat_history *history, WINDOW *history_win,
   char *content = NULL;
   char nickname[MAX_NICKNAME_LENGTH] = {};
 
+  fprintf(stderr, "DEBUG: Считываем историю:\n");
   do {
     read_msg(history, msg_offset, &msg_size, &sender, &cmd, &content);
+    fprintf(stderr, "%d %d %s\n", sender, cmd, content);
     if (msg_offset == history->last_msg && 0 == msg_offset && 0 == msg_size) {
       // история пуста
       goto exit;

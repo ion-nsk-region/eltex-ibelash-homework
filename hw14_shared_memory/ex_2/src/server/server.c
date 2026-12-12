@@ -5,6 +5,14 @@ int main(void) {
   pthread_t server_queue_handler_tid;
   void *input_shm_addr = NULL;
 
+  // пишем ошибки в файл
+  char log_name[25] = "";
+  sprintf(log_name, "server%d_error.log", getpid());
+  errno = 0;
+  if (NULL == freopen(log_name, "w", stderr)) {
+    perror("freopen");
+  }
+
   // создаём поток для обработки сообщений от клиентов
   err = pthread_create(&server_queue_handler_tid, NULL, server_queue_handler,
                        &input_shm_addr);
