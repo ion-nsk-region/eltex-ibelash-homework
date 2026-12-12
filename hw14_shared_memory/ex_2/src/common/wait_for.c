@@ -13,8 +13,11 @@ int wait_for(sem_t *sem4_id, long timeout_ns) {
       perror("clock_gettime");
       goto exit;
     }
-    ts.tv_sec = 0;
     ts.tv_nsec += timeout_ns;
+    if (ts.tv_nsec >= 1000000000) {
+      ts.tv_sec += ts.tv_nsec / 1000000000;
+      ts.tv_nsec = ts.tv_nsec % 1000000000;
+    }
     errno = 0;
     while (-1 == (err = sem_timedwait(sem4_id, &ts)) && EINTR == errno) {
       continue;  // возобновляем ожидание, если было прервано сигналом

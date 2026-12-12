@@ -17,10 +17,10 @@ int handle_msg(struct user *users, struct chat_history *history, struct ui *ui,
 
   switch (cmd) {
     case MSG:
-      wprintw(ui->history, "%s: %s\n", nickname, content);
+      wprintw(ui->history, "\n%s: %s", nickname, content);
       break;
     case JOIN:
-      wprintw(ui->history, "%s присоединился к чату\n", nickname);
+      wprintw(ui->history, "\n%s присоединился к чату", nickname);
       update_users_list(users, ui->users_list);
       break;
     case QUIT:
@@ -28,7 +28,7 @@ int handle_msg(struct user *users, struct chat_history *history, struct ui *ui,
         // мы выходим
         *is_running = 0;
       } else {
-        wprintw(ui->history, "%s покинул чат\n", nickname);
+        wprintw(ui->history, "\n%s покинул чат", nickname);
         update_users_list(users, ui->users_list);
       }
       break;

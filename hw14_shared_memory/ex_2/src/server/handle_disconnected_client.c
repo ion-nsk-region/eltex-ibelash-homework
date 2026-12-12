@@ -11,7 +11,7 @@ void handle_disconnected_client(pid_t client, struct user *users,
     fprintf(stderr, "Предупреждение: пользователь с pid %d не найден.\n",
             client);
   } else {
-    fprintf(stderr, "DEBUG: клиент %s покидает чат.\n", user->nickname);
+    //    fprintf(stderr, "DEBUG: клиент %s покидает чат.\n", user->nickname);
     struct user *last_user = users + *n_users - 1;
     if (user->pid == last_user->pid) {
       user->pid = 0;

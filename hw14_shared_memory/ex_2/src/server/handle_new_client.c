@@ -11,7 +11,7 @@ int handle_new_client(struct chat_msg *client_msg, struct user *users,
                      &client_nickname_length);
   // TODO добавить защиту, чтобы клиенты не могли использовать никнейм "server".
 
-  fprintf(stderr, "DEBUG: новый клиент %s\n", client_nickname);
+  //  fprintf(stderr, "DEBUG: новый клиент %s\n", client_nickname);
 
   // Добавить пользователя в список участников чата
   if (0 == err) {

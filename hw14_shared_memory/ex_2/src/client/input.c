@@ -7,6 +7,11 @@ void *input(void *arg) {
   struct input_args args = *(struct input_args *)arg;
   free(arg);
 
+  struct ui ui;
+  ui.history = args.history_window;
+  ui.users_list = args.users_list_window;
+  ui.msg_input = args.input_window;
+
   size_t max_msg_size =
       ((size_t)sysconf(_SC_PAGESIZE) - sizeof(struct chat_history)) /
       3;  // Самое большое сообщение это треть страницы памяти. Почему? Просто
@@ -28,7 +33,7 @@ void *input(void *arg) {
     // while (EOF != (ch = wgetch(args.input_window))) {  // TODO перейти
     // на wgetch, чтобы забирать управляющие клавиши, включая KEY_RESIZE.
     // Однако, с wgetch была какая-то проблема, которую я нигде не описал.
-    ch = getchar();
+    ch = wgetch(args.input_window);
     switch (ch) {
       case KEY_ENTER:
       case '\r':
@@ -37,13 +42,15 @@ void *input(void *arg) {
                      args.input_window, input_buf);
         break;
       case KEY_RESIZE:  // не работает без wgetch
-        // handle_resize(ui);
+        handle_resize(ui);
         break;
+      case KEY_BACKSPACE:
+      case '\b':
       case '\x7F':  // DEL более известный как Backspace на современных
                     // клавиатурах и терминалах
         on_key_backspace(args.input_window, input_buf);
         break;
-      case '\x1b':
+      case '\x1b':  // Esc
         // выходим из цикла
         break;
       default:

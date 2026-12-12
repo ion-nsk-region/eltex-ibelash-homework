@@ -11,8 +11,8 @@ int run(struct user *users, struct chat_history *history, sem_t *data_updated,
     refresh_windows(*ui);
     sem_wait(data_updated);
     err = handle_msg(users, history, ui, &is_running);
-    sem_post(count_reads);
     if (1 == is_running) {
+      sem_post(count_reads);
       sem_wait(next_turn);
     }
   } while (0 == err && 1 == is_running);

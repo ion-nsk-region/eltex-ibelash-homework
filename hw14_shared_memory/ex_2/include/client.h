@@ -10,6 +10,8 @@ struct input_args {
    sem_t *input_updated; ///< уведомление серверу о новом сообщении
    sem_t *input_read;    ///< уведомление от сервера о готовности принимать данные
    WINDOW *input_window; ///< поле ввода сообщения в интерфейсе клиента
+   WINDOW *history_window; ///< окно истории в интерфейсе клиента
+   WINDOW *users_list_window; ///< список пользователей в интерфейсе клиента
 };
 
 void client_cleanup(struct chat_msg **msg, sem_t **input_updated,

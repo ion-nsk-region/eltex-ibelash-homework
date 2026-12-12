@@ -1,7 +1,7 @@
 #include "client.h"
 
 void on_key_backspace(WINDOW *input_win, struct chat_msg *input_buf) {
-  if (0 < input_buf->msg_size) {
+  if (0 < input_buf->msg_size - sizeof(struct chat_msg)) {
     *((char *)input_buf + input_buf->msg_size - 1) = '\0';
     --(input_buf->msg_size);
 

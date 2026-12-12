@@ -29,9 +29,6 @@ void handle_resize(struct ui ui) {
   mvwhline(ui.msg_input, 0, 0, ACS_HLINE, t_x);
   mvwaddch(ui.msg_input, 0, history_width, ACS_BTEE);
 
-  /*
-  box(history, ACS_VLINE, ACS_HLINE);
-  box(users_list, ACS_VLINE, ACS_HLINE);
-  box(msg_input, ACS_VLINE, ACS_HLINE);
-  */
+  wnoutrefresh(ui.history);
+  wnoutrefresh(ui.users_list);
 }
