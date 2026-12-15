@@ -16,4 +16,5 @@ void destroy_windows(struct ui ui) {
             "в исходное состояние.\n"
             "Рекомендуется перезапустить терминал.\n");
   }
+  exit_curses(0);
 }

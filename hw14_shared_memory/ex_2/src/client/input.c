@@ -22,13 +22,13 @@ void *input(void *arg) {
     perror("malloc");
     return (void *)-1;
   }
-
   pid_t my_pid = getpid();
   input_buf->sender = my_pid;
   input_buf->cmd = MSG;
   input_buf->msg_size = sizeof(struct chat_msg);
   *((char *)input_buf + input_buf->msg_size) = '\0';
-  flushinp();
+
+  pthread_cleanup_push(cleanup_buffer, input_buf);
 
   while (!(EOF == ch || '\x1B' == ch)) {
     // while (EOF != (ch = wgetch(args.input_window))) {  // TODO перейти
@@ -67,10 +67,11 @@ void *input(void *arg) {
     doupdate();
   }  // while (EOF != (ch = getchar()))
 
-  if (NULL != input_buf) free(input_buf);
+  pthread_cleanup_pop(1);
 
   fprintf(stderr, "DEBUG: поток input выходит.\n");
   send_exit_msg(args.msg, args.input_updated, args.input_read, my_pid);
+
 
   return (void *)0;
 }

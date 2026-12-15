@@ -4,6 +4,7 @@
 #include "shm_chat.h"
 
 void *attach_shm_segment(const char *shm_name, size_t shm_size, int shm_flags);
+void cleanup_buffer(void *arg);
 int close_semaphore(sem_t *sem4_id);
 void destroy_semaphore(sem_t *sem4_id, const char *sem4_name);
 void destroy_shm_segment(const char *shm_name);

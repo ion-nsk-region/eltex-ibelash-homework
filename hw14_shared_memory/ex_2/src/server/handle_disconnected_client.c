@@ -18,7 +18,7 @@ void handle_disconnected_client(pid_t client, struct user *users,
       user->nickname[0] = '\0';
     } else {  // заменяем искомого на последнего пользователя
       user->pid = last_user->pid;
-      size_t nickname_len = strlen(last_user->nickname);
+      size_t nickname_len = strlen(last_user->nickname) + 1;
       strncpy(user->nickname, last_user->nickname, nickname_len);
       last_user->pid = 0;
       last_user->nickname[0] = '\0';
