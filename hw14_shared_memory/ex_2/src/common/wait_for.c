@@ -20,7 +20,7 @@ int wait_for(sem_t *sem4_id, long timeout_ns) {
     }
     errno = 0;
     while (-1 == (err = sem_timedwait(sem4_id, &ts)) && EINTR == errno) {
-      continue;  // возобновляем ожидание, если было прервано сигналом
+      // возобновляем ожидание, если было прервано сигналом
     }
     if (-1 == err) {
       if (ETIMEDOUT == errno) {

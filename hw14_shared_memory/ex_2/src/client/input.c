@@ -30,13 +30,20 @@ void *input(void *arg) {
 
   pthread_cleanup_push(cleanup_buffer, input_buf);
 
+  fprintf(stderr, "DEBUG: Запускаем считывание ввода с клавиатуры.\n");
+  flushinp();
+
   while (!(EOF == ch || '\x1B' == ch)) {
-    // while (EOF != (ch = wgetch(args.input_window))) {  // TODO перейти
-    // на wgetch, чтобы забирать управляющие клавиши, включая KEY_RESIZE.
-    // Однако, с wgetch была какая-то проблема, которую я нигде не описал.
-    ch = wgetch(args.input_window);
+    // TODO перейти на wgetch, чтобы забирать управляющие клавиши, включая KEY_RESIZE.
+    // Однако, при работе с wgetch окна иногда заполняются мусором и сразу после
+    // ввода никнейма в буфер попадает ESC. Мне не удалось выяснить причину.
+    // ch = wgetch(args.input_window);
+    ch = getchar();
     fprintf(stderr, "%c", ch);
     switch (ch) {
+      case ERR:
+        fprintf(stderr, "Ошибка ввода. Продолжаем работу.\n");
+        break;
       case KEY_ENTER:
       case '\r':
       case '\n':
@@ -71,7 +78,6 @@ void *input(void *arg) {
 
   fprintf(stderr, "DEBUG: поток input выходит.\n");
   send_exit_msg(args.msg, args.input_updated, args.input_read, my_pid);
-
 
   return (void *)0;
 }
