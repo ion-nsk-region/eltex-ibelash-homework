@@ -1,3 +1,5 @@
+#include <term.h>
+
 #include "client.h"
 
 void client_cleanup(struct chat_msg **msg, sem_t **input_updated,
@@ -17,4 +19,18 @@ void client_cleanup(struct chat_msg **msg, sem_t **input_updated,
   if (NULL != *msg) detach_shm_segment(*msg, shm_size);
 
   destroy_windows(*ui);
+  if (NULL != stdscr && ERR == endwin()) {
+    fprintf(stderr,
+            "Ошибка: не удалось вернуть настройки терминала "
+            "в исходное состояние.\n"
+            "Рекомендуется перезапустить терминал.\n");
+  }
+  // очищаем ресурсы зарезервированные самой ncurses
+  // https://www.reddit.com/r/C_Programming/s/XrL6x3vt6U
+  delwin(stdscr);
+  extern SCREEN *SP;
+  delscreen(SP);
+  del_curterm(cur_term);
+
+  exit_curses(0);
 }
