@@ -37,7 +37,7 @@ void *input(void *arg) {
     // TODO перейти на wgetch, чтобы забирать управляющие клавиши, включая
     // KEY_RESIZE. Однако, при работе с wgetch окна иногда заполняются мусором и
     // сразу после ввода никнейма в буфер попадает ESC. Мне не удалось выяснить
-    // причину. 
+    // причину.
     // ch = wgetch(args.input_window);
     ch = getchar();
     fprintf(stderr, "%c", ch);
@@ -52,7 +52,10 @@ void *input(void *arg) {
                      args.input_window, input_buf);
         break;
       case KEY_RESIZE:  // не работает без wgetch
+      case '\f':        // Ctrl+L
         handle_resize(ui);
+        //	read_history();
+        mvwprintw(args.input_window, 1, 0, "%s", input_buf->content);
         break;
       case KEY_BACKSPACE:
       case '\b':

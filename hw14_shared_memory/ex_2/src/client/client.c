@@ -23,11 +23,14 @@ int main(void) {
     fprintf(
         stderr,
         "Ошибка основного цикла. См. подробности в предыдущих сообщениях.\n");
-    goto client_cleanup;
   }
 
   err = close_input_thread(input_tid);
-  if (0 != err) goto client_cleanup;
+  if (0 != err) {
+    fprintf(stderr,
+            "Ошибка при закрытии потока обработки ввода. См. подробности в "
+            "предыдущих сообщениях.\n");
+  }
 
 client_cleanup:
   client_cleanup(&input_msg, &input_updated, &input_read, &users, &history,

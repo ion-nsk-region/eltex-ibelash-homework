@@ -15,7 +15,8 @@ int notify_about_update(int n_users, sem_t *data_updated, sem_t *count_reads,
 
   // Клиенты подтверждают, что прочитали
   for (int i = 0; i < n_users; i++) {
-    err = wait_for(count_reads, 100000000);  // 100мс
+    // err = wait_for(count_reads, 100000000);  // 100мс
+    err = wait_for(count_reads, -1);
     if (-2 == err) {
       fprintf(stderr, "Предупреждение: нет ответа от одного из клиентов.\n");
       // TODO найти и убрать из списка клиентов, которые не отвечают.

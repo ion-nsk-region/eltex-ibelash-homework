@@ -31,4 +31,5 @@ void handle_resize(struct ui ui) {
 
   wnoutrefresh(ui.history);
   wnoutrefresh(ui.users_list);
+  // wnoutrefresh(ui.msg_input); // обрабатывается в родительской функции
 }

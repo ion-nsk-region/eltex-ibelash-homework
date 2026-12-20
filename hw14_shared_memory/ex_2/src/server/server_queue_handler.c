@@ -22,7 +22,6 @@ void *server_queue_handler(void *input_shm_addr) {
                input_read);
 
   while (is_running) {
-    sleep(1);
     print_status(n_users, data_updated, count_reads, next_turn, input_updated,
                  input_read);
     wait_for(input_updated, -1);  // ждём бесконечно
