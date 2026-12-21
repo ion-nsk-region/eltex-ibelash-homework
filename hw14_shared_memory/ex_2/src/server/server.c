@@ -8,6 +8,7 @@ int main(void) {
   // пишем ошибки в файл
   char log_name[25] = "";
   sprintf(log_name, "server%d_error.log", getpid());
+  printf("INFO: ошибки будут записаны в %s\n", log_name);
   errno = 0;
   if (NULL == freopen(log_name, "w", stderr)) {
     perror("freopen");

@@ -49,32 +49,34 @@ void *input(void *arg) {
       case '\r':
       case '\n':
         on_key_enter(args.msg, args.input_updated, args.input_read,
-                     args.input_window, input_buf);
+                     ui.msg_input, input_buf);
         break;
+        /*
       case KEY_RESIZE:  // не работает без wgetch
       case '\f':        // Ctrl+L
         handle_resize(ui);
         //	read_history();
-        mvwprintw(args.input_window, 1, 0, "%s", input_buf->content);
+        mvwprintw(ui.msg_input, 1, 0, "%s", input_buf->content);
         break;
+        */
       case KEY_BACKSPACE:
       case '\b':
       case '\x7F':  // DEL более известный как Backspace на современных
                     // клавиатурах и терминалах
-        on_key_backspace(args.input_window, input_buf);
+        on_key_backspace(ui.msg_input, input_buf);
         break;
       case '\x1b':  // Esc
         // выходим из цикла
         break;
       default:
         if (iswprint(ch) && input_buf->msg_size < (max_msg_size - 1)) {
-          waddch(args.input_window, ch);
+          waddch(ui.msg_input, ch);
           // Дополняем буфер сообщения для отправки
           *((char *)input_buf + input_buf->msg_size) = ch;
           ++(input_buf->msg_size);
         }
     }  // switch (ch)
-    wnoutrefresh(args.input_window);
+    wnoutrefresh(ui.msg_input);
     doupdate();
   }  // while (EOF != (ch = getchar()))
 

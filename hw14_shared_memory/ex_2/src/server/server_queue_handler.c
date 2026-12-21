@@ -41,7 +41,7 @@ void *server_queue_handler(void *input_shm_addr) {
         handle_new_client(msg, users, &n_users);
         break;
       default:
-        printf("Получена неизвестная команда с кодом %d.\n", msg->cmd);
+        fprintf(stderr, "Получена неизвестная команда с кодом %d.\n", msg->cmd);
     }  // switch (msg->cmd)
 
     history_update(msg, history);
