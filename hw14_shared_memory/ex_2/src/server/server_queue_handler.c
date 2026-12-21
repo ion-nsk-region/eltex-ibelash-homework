@@ -17,13 +17,7 @@ void *server_queue_handler(void *input_shm_addr) {
     msg = *((struct chat_msg **)input_shm_addr);
   }
 
-  printf("\n\n\n\n");  // резервируем место для вывода статуса
-  print_status(n_users, data_updated, count_reads, next_turn, input_updated,
-               input_read);
-
   while (is_running) {
-    print_status(n_users, data_updated, count_reads, next_turn, input_updated,
-                 input_read);
     wait_for(input_updated, -1);  // ждём бесконечно
 
     switch (msg->cmd) {
@@ -51,14 +45,6 @@ void *server_queue_handler(void *input_shm_addr) {
       sem_post(data_updated);
     }
     notify_about_update(n_users, data_updated, count_reads, next_turn);
-    /*
-    // при изменении массива "commands" также необходимо изменить "enum
-    // chat_command" в заголовочном файле.
-    const char *commands[] = {"NO_COMMAND", "JOIN",    "QUIT",
-                              "LIST",       "HISTORY", "MSG"};
-    fprintf(stderr, "DEBUG получено сообщение от %d с командой %s: %s\n",
-            msg->sender, commands[msg->cmd], msg->content);
-    */
   };  // while (is_running)
 
   // очищаем выделенные ресурсы

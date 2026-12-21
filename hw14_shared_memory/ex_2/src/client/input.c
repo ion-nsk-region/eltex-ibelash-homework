@@ -30,7 +30,6 @@ void *input(void *arg) {
 
   pthread_cleanup_push(cleanup_buffer, input_buf);
 
-  fprintf(stderr, "DEBUG: Запускаем считывание ввода с клавиатуры.\n");
   flushinp();
 
   while (!(EOF == ch || '\x1B' == ch)) {
@@ -40,7 +39,6 @@ void *input(void *arg) {
     // причину.
     // ch = wgetch(args.input_window);
     ch = getchar();
-    fprintf(stderr, "%c", ch);
     switch (ch) {
       case ERR:
         fprintf(stderr, "Ошибка ввода. Продолжаем работу.\n");
@@ -82,7 +80,6 @@ void *input(void *arg) {
 
   pthread_cleanup_pop(1);
 
-  fprintf(stderr, "DEBUG: поток input выходит.\n");
   send_exit_msg(args.msg, args.input_updated, args.input_read, my_pid);
 
   return (void *)0;

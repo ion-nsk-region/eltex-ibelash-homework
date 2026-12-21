@@ -9,12 +9,6 @@ void history_update(const struct chat_msg *msg, struct chat_history *history) {
   //  size_t messages_start = offsetof(struct chat_history, messages);
   size_t messages_end =
       (size_t)sysconf(_SC_PAGESIZE) - offsetof(struct chat_history, messages);
-  /*
-    fprintf(
-        stderr,
-        "DEBUG: messages_start = %lu, messages_end = %lu, prev_msg = %lu\n",
-        messages_start, messages_end, prev_msg);
-  */
   // проверка впихуемости
   if (prev_msg > (messages_end - msg->msg_size)) {
     history->edge_msg = prev_msg;
@@ -24,11 +18,6 @@ void history_update(const struct chat_msg *msg, struct chat_history *history) {
   }
   history->last_msg = new_msg;
   size_t new_msg_end = new_msg + msg->msg_size;
-  /* fprintf(
-      stderr,
-      "DEBUG: new_msg = %lu, new_msg_end = %lu, first_msg = %lu\n",
-      new_msg, new_msg_end, history->first_msg);
-      */
   unsigned char limit = 0;
 
   //              |new message|
@@ -46,7 +35,6 @@ void history_update(const struct chat_msg *msg, struct chat_history *history) {
 
     if (is_message(history, new_first)) {
       history->first_msg = new_first;
-      fprintf(stderr, "DEBUG: first_msg = %zu\n", history->first_msg);
     } else {
       history->first_msg = new_msg;
       break;

@@ -27,7 +27,6 @@ int wait_for(sem_t *sem4_id, long timeout_ns) {
         err = -2;
       } else {
         perror("wait_for > sem_timedwait");
-        fprintf(stderr, "timeout_ns = %ld\n", timeout_ns);
       }
     }
   } else {
